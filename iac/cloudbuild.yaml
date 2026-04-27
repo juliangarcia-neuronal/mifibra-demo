@@ -1,0 +1,26 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    entrypoint: 'bash'
+    args:
+      - -c
+      - |
+        set -e
+        echo -n "$$GITHUB_TOKEN" > /workspace/.github_token
+        DOCKER_BUILDKIT=1 docker build \
+          --secret id=github_token,src=/workspace/.github_token \
+          --tag "${_IMAGE}" \
+          .
+        docker push "${_IMAGE}"
+        rm -f /workspace/.github_token
+    secretEnv: ['GITHUB_TOKEN']
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/GITHUB_TOKEN/versions/latest
+      env: 'GITHUB_TOKEN'
+
+images:
+  - '${_IMAGE}'
+
+options:
+  logging: CLOUD_LOGGING_ONLY

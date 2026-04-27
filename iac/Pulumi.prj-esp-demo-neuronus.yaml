@@ -1,0 +1,15 @@
+config:
+  gcp:project: prj-esp-demo-neuronus
+  gcp:region: europe-west1
+  repository:id: demos-repository
+  demo:name: mifibra-demo
+  demo:image-name: mifibra-demo
+  demo:app-path: ..
+  demo:containerPort: "8080"
+  demo:cpu: "1"
+  demo:memory: 1Gi
+  demo:concurrency: "80"
+  demo:minInstances: "0"
+  demo:maxInstances: "3"
+  demo:buildTimeGithubToken: "true"
+  demo:runtimeSecrets: "RESEND_API_KEY"

@@ -1,0 +1,15 @@
+{
+  "name": "mifibra-demo-iac",
+  "version": "0.0.1",
+  "main": "index.ts",
+  "private": true,
+  "dependencies": {
+    "@pulumi/command": "^1.1.3",
+    "@pulumi/gcp": "^9.6.0",
+    "@pulumi/pulumi": "^3.210.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}

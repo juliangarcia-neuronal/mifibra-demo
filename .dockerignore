@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+.env
+.env.*
+iac
+README.md
+*.log
+coverage

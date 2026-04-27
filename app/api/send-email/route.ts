@@ -1,7 +1,11 @@
 import { Resend } from 'resend'
 import { NextRequest, NextResponse } from 'next/server'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResend() {
+  const key = process.env.RESEND_API_KEY
+  if (!key) throw new Error('RESEND_API_KEY is not set')
+  return new Resend(key)
+}
 
 interface EmailPayload {
   ordenId: string
@@ -220,6 +224,7 @@ export async function POST(req: NextRequest) {
   try {
     const body: EmailPayload = await req.json()
 
+    const resend = getResend()
     const { data, error } = await resend.emails.send({
       from: 'MiFibra <onboarding@resend.dev>',
       to: ['julian.garcia@neuronal.ai'],
